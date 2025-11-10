@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PocoCoin — Playful Meme Coin</title>
+  <meta name="description" content="PocoCoin — where childhood curiosity meets crypto. Community-driven meme token, wholesome vibes, art & memes." />
+  <meta property="og:title" content="PocoCoin — Playful Meme Coin" />
+  <meta property="og:description" content="Join PocoCoin: nostalgia, memes, and a friendly crypto community." />
+  <meta name="theme-color" content="#6EC6FF" />
+
+  <style>
+    :root{
+      --bg:#f8fbff;
+      --card:#ffffff;
+      --accent:#3aa0ff;
+      --muted:#6b7280;
+      --glass: rgba(255,255,255,0.7);
+      --radius:14px;
+      --maxw:1100px;
+      --shadow: 0 6px 18px rgba(15,23,42,0.06);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; background:linear-gradient(180deg,#f3fbff,#ffffff 60%); color:#0f172a;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+    .wrap{max-width:var(--maxw); margin:36px auto; padding:24px;}
+    header{
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+    }
+    .logo{
+      display:flex; gap:12px; align-items:center;
+    }
+    .logo svg{width:48px;height:48px;}
+    .brand{font-weight:700; font-size:18px;}
+    nav a{margin-left:12px; color:var(--muted); text-decoration:none; font-weight:600}
+    nav a:hover{color:var(--accent)}
+    .hero{
+      display:grid; grid-template-columns: 1fr 420px; gap:28px; align-items:center;
+      margin-top:28px;
+    }
+
+    .card{
+      background:var(--card); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow);
+    }
+
+    .hero h1{font-size:34px; margin:0 0 8px}
+    .lead{color:var(--muted); margin-bottom:18px}
+
+    .btn{
+      display:inline-block; background:linear-gradient(90deg,var(--accent),#67d1ff);
+      color:white; padding:12px 18px; border-radius:12px; text-decoration:none; font-weight:700;
+      box-shadow:0 6px 18px rgba(51,153,255,0.18);
+    }
+
+    /* right column preview */
+    .preview{
+      display:flex; align-items:center; justify-content:center; height:320px; position:relative;
+      border-radius:12px; overflow:hidden;
+      background: linear-gradient(180deg, #e6f6ff, #ffffff);
+    }
+    .preview .placeholder{
+      width:260px; height:260px; border-radius:50%; background:linear-gradient(180deg,#ffffff,#e6f9ff);
+      display:flex; align-items:center; justify-content:center; box-shadow: 0 12px 30px rgba(10,30,60,0.06);
+      transform:translateY(0); transition:transform .45s cubic-bezier(.2,.9,.3,1);
+    }
+    .preview:hover .placeholder{ transform:translateY(-8px) }
+
+    .grid-3{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:20px; }
+    .muted{color:var(--muted)}
+
+    /* tokenomics */
+    .tokenomics ul{list-style:none; padding:0; margin:0}
+    .tokenomics li{padding:10px 12px;border-radius:10px; background:linear-gradient(180deg,#fbfdff,#ffffff); margin-bottom:10px; font-weight:700}
+
+    /* roadmap */
+    .roadmap{display:flex; flex-direction:column; gap:12px}
+    .step{display:flex; gap:12px; align-items:flex-start}
+    .step .dot{width:44px;height:44px;border-radius:10px;background:var(--glass);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--accent)}
+
+    footer{margin-top:34px; text-align:center; color:var(--muted); font-size:13px; padding-bottom:40px}
+
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr; }
+      .grid-3{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width:520px){
+      nav{display:none}
+      .grid-3{grid-template-columns:1fr}
+    }
+
+    /* subtle animated wave background */
+    .wave{
+      position:absolute; inset:0; z-index:-1; opacity:0.08; filter:blur(20px);
+      background:radial-gradient(circle at 10% 20%, #6ec6ff, transparent 14%),
+                 radial-gradient(circle at 90% 80%, #66d1ff, transparent 16%);
+      transform:translateZ(0);
+    }
+
+    /* video embed box */
+    .video-box{border-radius:12px; overflow:hidden; background:#000; min-height:220px; display:flex; align-items:center; justify-content:center; color:#fff}
+    .disclaimer{font-size:12px; color:#8b94a6}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">
+        <!-- Simple playful SVG logo (editable) -->
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <defs>
+            <linearGradient id="g" x1="0" x2="1">
+              <stop offset="0" stop-color="#6EC6FF"/><stop offset="1" stop-color="#67D1FF"/>
+            </linearGradient>
+          </defs>
+          <rect width="48" height="48" rx="10" fill="url(#g)"></rect>
+          <circle cx="24" cy="22" r="9" fill="#fff" />
+          <circle cx="20" cy="19" r="2.1" fill="#67d1ff" />
+        </svg>
+        <div>
+          <div class="brand">PocoCoin</div>
+          <div class="muted" style="font-size:12px">Playful meme token • 500,000,000 supply</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#tokenomics">Tokenomics</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#community">Community</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="top">
+        <div>
+          <div class="card">
+            <h1>PocoCoin — where curiosity meets crypto</h1>
+            <p class="lead">A wholesome meme token inspired by childhood wonder. Join a friendly community that values creativity, memes, and good vibes.</p>
+
+            <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+              <a class="btn" href="#join">Join Our Community</a>
+              <a style="padding:12px 16px; border-radius:12px; text-decoration:none; color:var(--accent); font-weight:700" href="#tokenomics">Tokenomics</a>
+            </div>
+
+            <div class="grid-3" style="margin-top:18px">
+              <div class="card tokenomics">
+                <div style="font-size:12px;color:var(--muted)">Total Supply</div>
+                <div style="font-size:20px; margin-top:6px">500,000,000</div>
+              </div>
+              <div class="card">
+                <div style="font-size:12px;color:var(--muted)">Chain</div>
+                <div style="font-size:20px; margin-top:6px">Solana / Custom</div>
+              </div>
+              <div class="card">
+                <div style="font-size:12px;color:var(--muted)">Ticker</div>
+                <div style="font-size:20px; margin-top:6px">$POCO</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- About / community -->
+          <div id="about" class="card" style="margin-top:18px;">
+            <h3>About Our Community</h3>
+            <p class="muted">
+              Welcome to the <strong>PocoCoin Community</strong> — where childhood curiosity meets crypto chaos!
+              We’re a group of dreamers, memers, and explorers who believe crypto should be fun, friendly, and full of laughter.
+              Our mission: build a warm community where people learn, laugh, and create together.
+            </p>
+            <p class="muted" style="margin-top:8px"><strong>Values:</strong> Positivity • Creativity • Transparency • Fun</p>
+          </div>
+        </div>
+
+        <!-- right column preview + video -->
+        <aside>
+          <div class="card preview" aria-hidden="true">
+            <div class="wave" aria-hidden="true"></div>
+            <div class="placeholder" id="characterPlaceholder" title="Replace with your uploaded character">
+              <!-- Replace this SVG with your character image or leave as placeholder. -->
+              <svg width="160" height="160" viewBox="0 0 100 100" role="img" aria-label="PocoCoin character placeholder">
+                <g transform="translate(50,50)">
+                  <circle r="28" fill="#fff"></circle>
+                  <circle cx="-8" cy="-4" r="4" fill="#3aa0ff"></circle>
+                  <circle cx="8" cy="-4" r="4" fill="#3aa0ff"></circle>
+                  <path d="M-10 10 C -6 16, 6 16, 10 10" stroke="#3aa0ff" stroke-width="2" fill="none" stroke-linecap="round"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <div style="height:18px"></div>
+
+          <div class="card">
+            <h4 style="margin-top:0">Featured animation</h4>
+            <div class="video-box" id="videoBox">
+              <!-- Replace the <video> src with your Sora-exported MP4 or an embed iframe -->
+              <video id="soraVideo" controls style="max-width:100%; display:block;">
+                <source src="media/your-sora-animation.mp4" type="video/mp4">
+                Your browser does not support video. Replace this file with your Sora export.
+              </video>
+            </div>
+            <p class="muted" style="margin-top:8px;font-size:13px">Tip: upload your Sora MP4 file to <code>media/your-sora-animation.mp4</code> and it will appear here.</p>
+          </div>
+        </aside>
+      </section>
+
+      <!-- tokenomics block -->
+      <section id="tokenomics" style="margin-top:22px;">
+        <div class="card">
+          <h3>Tokenomics</h3>
+          <ul style="margin-top:10px;">
+            <li><strong>Total supply:</strong> 500,000,000 $POCO</li>
+            <li><strong>Launch allocation:</strong> 60% community & liquidity</li>
+            <li><strong>Team & advisors:</strong> 10% (vested)</li>
+            <li><strong>Marketing & partnerships:</strong> 15%</li>
+            <li><strong>Reserve / growth:</strong> 15% (locked)</li>
+          </ul>
+
+          <p class="muted" style="margin-top:12px">Pro tip: include clear vesting schedules and lock proofs on launch to build trust.</p>
+        </div>
+      </section>
+
+      <!-- roadmap -->
+      <section id="roadmap" style="margin-top:22px;">
+        <div class="card">
+          <h3>Roadmap</h3>
+          <div class="roadmap" style="margin-top:12px">
+            <div class="step">
+              <div class="dot">1</div>
+              <div>
+                <strong>Launch & Liquidity</strong>
+                <div class="muted">Token creation, liquidity pool, first listing, community airdrop.</div>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="dot">2</div>
+              <div>
+                <strong>Community Growth</strong>
+                <div class="muted">Social campaigns, meme contests, and partnerships.</div>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="dot">3</div>
+              <div>
+                <strong>Utility & Merch</strong>
+                <div class="muted">Whitelisted mint, community merchandise, NFT art collabs (optional).</div>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="dot">4</div>
+              <div>
+                <strong>Governance & Charity</strong>
+                <div class="muted">Community votes on treasury use and charity drops.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- community / join -->
+      <section id="community" style="margin-top:22px;">
+        <div class="card">
+          <h3>Join the Community</h3>
+          <p class="muted">We welcome memers, artists, and curious people who want a friendly space to create and share.</p>
+
+          <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;">
+            <a class="btn" href="https://discord.gg/" target="_blank" rel="noopener">Join Discord</a>
+            <a style="background:transparent; border:2px solid var(--accent); color:var(--accent); padding:10px 14px; border-radius:10px; text-decoration:none; font-weight:700" href="https://twitter.com/" target="_blank" rel="noopener">Follow on X</a>
+            <a style="padding:10px 14px; border-radius:10px; text-decoration:none; color:var(--muted); background:#fbfdff" href="#contact">Contact</a>
+          </div>
+
+          <h4 style="margin-top:18px">Embed your Sora video</h4>
+          <p class="muted">To show your animated Sora video, export it as an MP4 and place it at <code>/media/your-sora-animation.mp4</code> or use an embed link (YouTube/Vimeo).</p>
+        </div>
+      </section>
+
+      <!-- contact -->
+      <section id="contact" style="margin-top:22px;">
+        <div class="card">
+          <h3>Contact & Legal</h3>
+          <p class="muted">
+            Email: <a href="mailto:hello@pococoin.example">hello@pococoin.example</a><br/>
+            Contract Address / Token Link: <span class="muted">(Add your contract after deployment)</span>
+          </p>
+
+          <p style="margin-top:12px" class="disclaimer">
+            <strong>Trademark notice:</strong> "Pocoyo" and the original character designs are owned by Zinkia Entertainment.
+            This project uses an inspired, original character and brand. Do not use copyrighted images or names without permission.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div style="max-width:900px;margin:8px auto;color:var(--muted)">
+        <div style="margin-bottom:6px">Made with ♥ by the PocoCoin community</div>
+        <div style="font-size:12px">This site is informational; not financial advice. Always DYOR before interacting with tokens.</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // small enhancements: smooth scroll, simple animated entrance for the SVG placeholder
+    (function(){
+      document.querySelectorAll('a[href^="#"]').forEach(a=>{
+        a.addEventListener('click', e=>{
+          e.preventDefault();
+          const id = a.getAttribute('href').slice(1);
+          const el = document.getElementById(id);
+          if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+        });
+      });
+
+      // tiny placeholder bob effect
+      const ph = document.getElementById('characterPlaceholder');
+      if(ph){
+        let t=0;
+        setInterval(()=>{
+          t+=0.03;
+          ph.style.transform = 'translateY(' + (Math.sin(t)*6) + 'px)';
+        }, 30);
+      }
+
+      // quick accessibility: add alt for video placeholder if video missing
+      const v = document.getElementById('soraVideo');
+      v.addEventListener('error', ()=>{
+        document.getElementById('videoBox').innerHTML =
+          '<div style="padding:18px;color:#eee;text-align:center">No preview available. Upload your Sora MP4 at <code>media/your-sora-animation.mp4</code>.</div>';
+      });
+    })();
+  </script>
+</body>
+</html>
